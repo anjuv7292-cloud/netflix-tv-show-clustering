@@ -1,5 +1,7 @@
 # Grouping Netflix TV Shows with Clustering
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/anjuv7292-cloud/netflix-tv-show-clustering/blob/main/netflix_tv_show_clustering.ipynb)
+
 Unsupervised machine learning on a public streaming catalogue: can ~2,400 TV shows be sorted into natural groups using only numbers, with no genre labels?
 
 **Tools:** Python, pandas, NumPy, scikit-learn, SciPy, Matplotlib
@@ -23,23 +25,23 @@ Unsupervised machine learning on a public streaming catalogue: can ~2,400 TV sho
 
 1. **Prepare:** cleaned and built the five features, then scaled them with `StandardScaler`. Without scaling, release year (large numbers) dominates the distance and the other columns barely count.
 2. **K-Means:** used the elbow method (inertia for k = 1 to 8). The curve has no sharp corner, so I chose **k = 4**, where the next group adds clearly less.
-3. **Hierarchical clustering:** built a Ward tree on a 40-show sample (dendrogram), then ran Ward clustering on all shows.
+3. **Hierarchical clustering:** built a Ward tree on a 40-show sample (dendrogram below), then ran Ward clustering on all shows.
 4. **Compare:** cross-tabulated K-Means groups against Ward groups.
 5. **Check the effect of one feature:** re-ran K-Means without `n_countries`.
 
+![Dendrogram](dendrogram.png)
+
 ## Results (k = 4)
 
-| Group | Shows | Avg seasons | Avg release year | Avg age level | Avg genres | Avg countries | "Kids' TV" tag |
-|---|---|---|---|---|---|---|---|
-| 0 | 1,586 | 1.4 | 2017.0 | 2.5 | 2.6 | 1.1 | 0.9% |
-| 1 | 596 | 1.7 | 2016.0 | 0.5 | 1.6 | 1.1 | 58.9% |
-| 2 | 160 | 6.3 | 2010.4 | 2.1 | 2.2 | 1.1 | 8.8% |
-| 3 | 66 | 2.0 | 2013.9 | 1.2 | 2.0 | 3.5 | 51.5% |
-
-**Group names:** *(add your own, for example from the seasons, age level and countries columns)*
+| Group | Name | Shows | Avg seasons | Avg release year | Avg age level | Avg genres | Avg countries | "Kids' TV" tag |
+|---|---|---|---|---|---|---|---|---|
+| 0 | ADD YOUR NAME | 1,586 | 1.4 | 2017.0 | 2.5 | 2.6 | 1.1 | 0.9% |
+| 1 | ADD YOUR NAME | 596 | 1.7 | 2016.0 | 0.5 | 1.6 | 1.1 | 58.9% |
+| 2 | Long-running shows | 160 | 6.3 | 2010.4 | 2.1 | 2.2 | 1.1 | 8.8% |
+| 3 | ADD YOUR NAME | 66 | 2.0 | 2013.9 | 1.2 | 2.0 | 3.5 | 51.5% |
 
 **Key findings**
-- Group 3 (multi-country shows) is the most solid: 65 of its 66 shows land in the same Ward group.
+- Group 3 (the multi-country shows) is the most solid: 65 of its 66 shows land in the same Ward group.
 - Group 2 (long-running shows) is also solid: 139 of 160 match.
 - The biggest group is fuzzy: 454 of the 1,586 shows in K-Means group 0 are placed in a different Ward group.
 - Removing `n_countries` changed the group sizes only slightly (1,594 / 593 / 162 / 59 vs 1,586 / 596 / 160 / 66).
@@ -48,24 +50,23 @@ Unsupervised machine learning on a public streaming catalogue: can ~2,400 TV sho
 ## How to run
 
 1. Download `netflix_titles.csv` from the Kaggle link above.
-2. Open `tv_show_clustering.ipynb` in Google Colab (or Jupyter) and upload the CSV.
+2. Open `netflix_tv_show_clustering.ipynb` in Google Colab (or Jupyter) and upload the CSV.
 3. Run all cells top to bottom.
 
 ```bash
-pip install pandas numpy scikit-learn scipy matplotlib
+pip install -r requirements.txt
 ```
 
 ## Repository structure
 
 ```
 ├── README.md
-├── tv_show_clustering.ipynb
+├── netflix_tv_show_clustering.ipynb
 ├── requirements.txt
-└── images/
-    └── dendrogram.png
+└── dendrogram.png
 ```
 
 ## Author
 
 **Anju V** | PharmD | AI/ML certification (IIT Patna Vishlesan I-Hub Foundation, with Masai School) | Moving into healthcare data science
-[LinkedIn](https://www.linkedin.com/) · [GitHub](https://github.com/)
+[GitHub](https://github.com/anjuv7292-cloud) · [LinkedIn](https://www.linkedin.com/) into healthcare data science
